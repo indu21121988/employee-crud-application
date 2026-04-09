@@ -43,13 +43,13 @@ public class EmployeeCrudController {
 	
 	
 	/**
-	 * This method is used to update existing employee
+	 * This method is used to update existing employee using employee id
 	 * 
-	 * @param empId
+	 * @param empId employee id
 	 * @param updateEmpDetail employee detail needed to update
-	 * @return employee id of updated employee if not found then will throw exception employee not found from service layer
+	 * @return employee id of updated employee if employee not found then will throw exception employee not found from service layer
 	 */
-	@PutMapping("/{empId}/")
+	@PutMapping("/update/{empId}/")
 	public ResponseEntity<Long> updateEmployee(@PathVariable Long empId, @RequestBody EmployeeCrudDto updateEmpDetail) {
 		EmployeeCrudDto employeeCrudDto = employeeCrudService.updateEmployee(empId, updateEmpDetail);
 		return ResponseEntity.ok(employeeCrudDto.getEmpId());
@@ -59,7 +59,7 @@ public class EmployeeCrudController {
 	 * This method is used to get employee detail by employee id
 	 * 
 	 * @param empId employee id
-	 * @return employee detail
+	 * @return employee detail if employee not found then will throw exception employee not found from service layer
 	 */
 	@GetMapping("/{empId}")
 	public ResponseEntity<EmployeeCrudDto> getEmployeeById(@PathVariable Long empId) {
@@ -71,7 +71,7 @@ public class EmployeeCrudController {
 	 * This method is used to delete existing employee
 	 * 
 	 * @param empId employee id
-	 * @return deletion success or not message
+	 * @return deletion success or not message if employee not found then will throw exception employee not found from service layer
 	 */
 	@DeleteMapping("/{empId}")
 	public ResponseEntity<Map<String, String>> deleteEmployeeById(@PathVariable Long empId) {
